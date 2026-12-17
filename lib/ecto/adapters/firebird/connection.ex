@@ -978,7 +978,7 @@ defmodule Ecto.Adapters.Firebird.Connection do
       end)
 
     wheres =
-      for %JoinExpr{on: %QueryExpr{expr: value} = query_expr} <- joins,
+      for %JoinExpr{on: %{expr: value} = query_expr} <- joins,
           value != true,
           do: query_expr |> Map.put(:__struct__, BooleanExpr) |> Map.put(:op, :and)
 
@@ -990,7 +990,7 @@ defmodule Ecto.Adapters.Firebird.Connection do
   def join(%{joins: joins} = query, sources) do
     Enum.map(joins, fn
       %JoinExpr{
-        on: %QueryExpr{expr: expression},
+        on: %{expr: expression},
         qual: qual,
         ix: ix,
         source: source,
